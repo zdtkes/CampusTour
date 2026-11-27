@@ -1,0 +1,188 @@
+const I18N = {
+  zh: {
+    htmlLang: "zh-Hant",
+    pageTitle: "115 土庫國小校園導覽圖 | Tuku Elementary School Campus Tour",
+    brandTitle: "115 土庫國小校園導覽",
+    navMap: "互動導覽圖",
+    navGallery: "校園實景與空拍",
+    navNeeded: "尚需補充檔案",
+    driveFolderBtn: "開啟雲端原檔資料夾 ↗",
+    heroTag: "📍 115 學年度校園實景與空拍整合導覽",
+    heroTitle: "土庫國小互動校園導覽",
+    heroDesc:
+      "整合 Google Drive「115土庫校景」資料夾中的所有實景照片、空拍影像與走廊導覽影片，依校園空間分為六大主題區，支援即時搜尋與線上影音播放。",
+    statZonesStrong: "6 大分區",
+    statZonesLabel: "空間導覽動線",
+    statPhotosStrong: "92 張照片",
+    statPhotosLabel: "校景、壁畫與館室",
+    statVideosStrong: "34 部影片",
+    statVideosLabel: "空拍環景與步行導覽",
+    heroBtnMap: "🗺️ 進入互動校園地圖",
+    heroBtnGallery: "🎬 瀏覽全部 126 筆影像",
+    mapTitle: "互動校園導覽地圖",
+    mapSubtitle: "點擊地圖上的各區熱點，預覽該區域的代表照片與導覽介紹。",
+    mapNotice:
+      "<strong>🗺️ 平面圖已切換為雲端原檔：</strong> 目前已使用 Google Drive 資料夾內的 <code>彰化竹塘國小校園平面圖.png</code> 作為互動地圖底圖。",
+    galleryTitle: "校園實景與空拍圖庫",
+    gallerySubtitle: "點擊任一照片可放大檢視；點擊影片將直接透過 Google Drive 播放器串流播放。",
+    typeAll: "全部類型 (照片+影片)",
+    typeImage: "僅看照片 (92)",
+    typeVideo: "僅看影片 (34)",
+    searchPlaceholder: "搜尋檔名（如：司令台、壁畫、共讀站）",
+    allTab: (count) => `全部 (${count})`,
+    zoneStats: (imgs, vids) => `此區收錄：${imgs} 張照片、${vids} 部影片`,
+    jumpToZone: (count) => `瀏覽此區全部 ${count} 筆導覽資料 →`,
+    resultsMeta: (total, imgs, vids) => `顯示 ${total} 筆資料（照片 ${imgs} 張、影片 ${vids} 部）`,
+    emptyMsg: "找不到符合條件的相片或影片，請嘗試更換關鍵字或分區。",
+    badgePhoto: "📷 照片",
+    badgeVideo: "🎬 影片",
+    modalMeta: (zoneName, size, note) =>
+      `分區：${zoneName} ・ 檔案大小：${size}${note ? " ・ " + note : ""}`,
+    modalDriveBtn: "在 Google Drive 開啟原檔 ↗",
+    neededTitle: "讓導覽更完整：還需要補充的檔案與資料",
+    neededSubtitle: "目前已完整收錄雲端資料夾內 126 個圖片與影片檔，若要正式上線建議補充以下項目：",
+    need1Title: "1. 平面圖熱點位置微調（選配）",
+    need1Desc:
+      "目前已套用 Google Drive 內的 <code>彰化竹塘國小校園平面圖.png</code>；若需要依該圖上的建物位置微調六個導覽熱點座標，可隨時告知調整。",
+    need2Title: "2. 各空間文字介紹與校史資料",
+    need2Desc:
+      "例如學校簡介、願景、特色課程（食農教育、太鼓、雙語牆、SDGs 理念）、各館室開放時間或聯絡資訊，能讓導覽不只是看圖。",
+    need3Title: "3. 校徽圖檔 (Logo) 與 favicon",
+    need3Desc:
+      "目前僅有實拍的 <code>大門上的logo.jpg</code>，若有去背的透明 PNG/SVG 校徽，可放進頁首導覽列與網頁頁籤圖示。",
+    need4Title: "4. 影片壓縮與縮圖（若要自架主機）",
+    need4Desc:
+      "<code>空拍</code> 與根目錄中有多部 200MB～2.04GB 的 <code>.MOV/.MP4</code> 檔案。目前透過 Google Drive 串流可正常播放；若未來要獨立部署至學校主機，建議轉檔為 1080p H.264 MP4。",
+    need5Title: "5. 未命名/重複檔案確認",
+    need5Desc:
+      "如 <code>FHBSE6867.JPG</code>、<code>IMG_9721.PNG</code>、<code>OFYW4999.JPG</code>、<code>RTTK6226.JPG</code>，以及 <code>土庫國小西側空地俺.JPG</code> / <code>案.JPG</code> 等，建議提供正確地點名稱以便標註。",
+    need6Title: "6. 語音導覽或 360° 全景（選配）",
+    need6Desc:
+      "若有師生錄製的各景點語音導覽（MP3）或 360° 環景照片，可進一步升級為沉浸式導覽體驗。",
+    footerText: "115 土庫國小校園導覽網頁 ・ 影像資料來源：Google Drive「115土庫校景」公開資料夾"
+  },
+  en: {
+    htmlLang: "en",
+    pageTitle: "Tuku Elementary School Campus Tour | 115 Academic Year",
+    brandTitle: "Tuku Elementary Campus Tour",
+    navMap: "Interactive Map",
+    navGallery: "Photos & Videos",
+    navNeeded: "Needed Assets",
+    driveFolderBtn: "Open Drive Folder ↗",
+    heroTag: "📍 115 Academic Year Campus Photos & Drone Tour",
+    heroTitle: "Tuku Elementary Interactive Campus Tour",
+    heroDesc:
+      "Explore all campus photos, drone aerial footage, and corridor walkthrough videos from Google Drive, organized into six themed zones with instant search and online playback.",
+    statZonesStrong: "6 Zones",
+    statZonesLabel: "Guided Campus Areas",
+    statPhotosStrong: "92 Photos",
+    statPhotosLabel: "Campus, Murals & Rooms",
+    statVideosStrong: "34 Videos",
+    statVideosLabel: "Aerial & Walking Tours",
+    heroBtnMap: "🗺️ Explore Interactive Map",
+    heroBtnGallery: "🎬 Browse All 126 Media",
+    mapTitle: "Interactive Campus Map",
+    mapSubtitle: "Click any zone hotspot on the map to preview featured photos and zone details.",
+    mapNotice:
+      "<strong>🗺️ Cloud Floor Plan Active:</strong> Currently using <code>彰化竹塘國小校園平面圖.png</code> from the Google Drive folder as the interactive map background.",
+    galleryTitle: "Campus Photo & Video Gallery",
+    gallerySubtitle: "Click any photo to zoom in, or click a video to stream directly via Google Drive.",
+    typeAll: "All Media (Photos + Videos)",
+    typeImage: "Photos Only (92)",
+    typeVideo: "Videos Only (34)",
+    searchPlaceholder: "Search by filename (e.g. 司令台, 壁畫, 共讀站)",
+    allTab: (count) => `All (${count})`,
+    zoneStats: (imgs, vids) => `Included in this zone: ${imgs} photos, ${vids} videos`,
+    jumpToZone: (count) => `View all ${count} items in this zone →`,
+    resultsMeta: (total, imgs, vids) => `Showing ${total} items (${imgs} photos, ${vids} videos)`,
+    emptyMsg: "No matching photos or videos found. Try another keyword or zone.",
+    badgePhoto: "📷 Photo",
+    badgeVideo: "🎬 Video",
+    modalMeta: (zoneName, size, note) =>
+      `Zone: ${zoneName} ・ Size: ${size}${note ? " ・ " + note : ""}`,
+    modalDriveBtn: "Open Original in Google Drive ↗",
+    neededTitle: "To Make the Tour Complete: Recommended Additional Files",
+    neededSubtitle: "All 126 photos and videos from Google Drive are included. Consider adding the following for production:",
+    need1Title: "1. Map Hotspot Fine-Tuning (Optional)",
+    need1Desc:
+      "Currently using <code>彰化竹塘國小校園平面圖.png</code> from Google Drive. Hotspot coordinates can be fine-tuned to exact building positions if needed.",
+    need2Title: "2. Space Descriptions & School History",
+    need2Desc:
+      "Add school introduction, educational vision, featured programs (agri-food, taiko, bilingual walls, SDGs), and visiting hours for richer context.",
+    need3Title: "3. Transparent School Logo & Favicon",
+    need3Desc:
+      "Only a photo of the gate logo (<code>大門上的logo.jpg</code>) is available. A transparent PNG or SVG logo would enhance the header and browser tab icon.",
+    need4Title: "4. Video Compression (If Self-Hosting)",
+    need4Desc:
+      "Several <code>.MOV/.MP4</code> files are 200MB–2.04GB. Google Drive streaming handles them well, but transcoding to 1080p H.264 MP4 is recommended if hosting on a school server.",
+    need5Title: "5. Clarify Unnamed / Typo Filenames",
+    need5Desc:
+      "Files like <code>FHBSE6867.JPG</code>, <code>IMG_9721.PNG</code>, <code>OFYW4999.JPG</code>, <code>RTTK6226.JPG</code>, and <code>土庫國小西側空地俺/案.JPG</code> need descriptive location labels.",
+    need6Title: "6. Audio Guides or 360° Panoramas (Optional)",
+    need6Desc:
+      "Student/teacher-recorded MP3 audio guides or 360° panoramic photos can further elevate this into an immersive virtual tour.",
+    footerText: "Tuku Elementary School Campus Tour ・ Media Source: Google Drive (115土庫校景)"
+  },
+  ko: {
+    htmlLang: "ko",
+    pageTitle: "투쿠 초등학교 캠퍼스 투어 | 115학년도",
+    brandTitle: "투쿠 초등학교 캠퍼스 투어",
+    navMap: "인터랙티브 지도",
+    navGallery: "캠퍼스 사진·영상",
+    navNeeded: "추가 필요 자료",
+    driveFolderBtn: "Google Drive 폴더 열기 ↗",
+    heroTag: "📍 115학년도 캠퍼스 실사 및 드론 항공 투어",
+    heroTitle: "투쿠 초등학교 인터랙티브 캠퍼스 투어",
+    heroDesc:
+      "Google Drive ‘115土庫校景’ 폴더의 모든 현장 사진, 드론 항공 영상 및 복도 투어 영상을 6개 테마 구역으로 정리하여 실시간 검색과 온라인 재생을 지원합니다.",
+    statZonesStrong: "6개 구역",
+    statZonesLabel: "캠퍼스 투어 동선",
+    statPhotosStrong: "사진 92장",
+    statPhotosLabel: "교정, 벽화 및 특별실",
+    statVideosStrong: "영상 34편",
+    statVideosLabel: "항공 및 도보 투어",
+    heroBtnMap: "🗺️ 인터랙티브 지도 보기",
+    heroBtnGallery: "🎬 전체 126개 자료 보기",
+    mapTitle: "인터랙티브 캠퍼스 지도",
+    mapSubtitle: "지도 위의 각 구역 핫스팟을 클릭하면 대표 사진과 구역 안내를 미리 볼 수 있습니다.",
+    mapNotice:
+      "<strong>🗺️ 클라우드 평면도 적용됨:</strong> 현재 Google Drive 폴더의 <code>彰化竹塘國小校園平面圖.png</code> 파일을 지도 배경으로 사용하고 있습니다.",
+    galleryTitle: "캠퍼스 실사 및 항공 갤러리",
+    gallerySubtitle: "사진을 클릭하면 확대해서 볼 수 있으며, 영상을 클릭하면 Google Drive 플레이어로 바로 재생됩니다.",
+    typeAll: "전체 보기 (사진 + 영상)",
+    typeImage: "사진만 보기 (92)",
+    typeVideo: "영상만 보기 (34)",
+    searchPlaceholder: "파일명 검색 (예: 司令台, 壁畫, 共讀站)",
+    allTab: (count) => `전체 (${count})`,
+    zoneStats: (imgs, vids) => `이 구역 자료: 사진 ${imgs}장, 영상 ${vids}편`,
+    jumpToZone: (count) => `이 구역 전체 ${count}개 자료 보기 →`,
+    resultsMeta: (total, imgs, vids) => `총 ${total}개 표시 중 (사진 ${imgs}장, 영상 ${vids}편)`,
+    emptyMsg: "조건에 맞는 사진이나 영상이 없습니다. 다른 검색어나 구역을 선택해 보세요.",
+    badgePhoto: "📷 사진",
+    badgeVideo: "🎬 영상",
+    modalMeta: (zoneName, size, note) =>
+      `구역: ${zoneName} ・ 파일 크기: ${size}${note ? " ・ " + note : ""}`,
+    modalDriveBtn: "Google Drive에서 원본 열기 ↗",
+    neededTitle: "더 완벽한 투어를 위해 추가로 필요한 파일 및 자료",
+    neededSubtitle: "현재 Google Drive의 사진·영상 126개가 모두 수록되었습니다. 정식 운영 시 아래 자료를 보완하면 더욱 좋습니다:",
+    need1Title: "1. 평면도 핫스팟 위치 미세 조정 (선택)",
+    need1Desc:
+      "현재 Google Drive의 <code>彰化竹塘國小校園平面圖.png</code>가 적용되어 있습니다. 실제 건물 위치에 맞춰 6개 핫스팟 좌표를 미세 조정할 수 있습니다.",
+    need2Title: "2. 공간별 설명 및 학교 소개 자료",
+    need2Desc:
+      "학교 소개, 교육 비전, 특색 교육(식농 교육, 태고, 이중언어 벽면, SDGs), 시설 이용 안내 등을 추가하면 더욱 알찬 투어가 됩니다.",
+    need3Title: "3. 투명 배경 교표(로고) 및 파비콘",
+    need3Desc:
+      "현재 정문 로고 사진(<code>大門上的logo.jpg</code>)만 있습니다. 투명 배경 PNG 또는 SVG 로고가 있으면 상단 바와 탭 아이콘에 적용할 수 있습니다.",
+    need4Title: "4. 대용량 영상 압축 (자체 서버 호스팅 시)",
+    need4Desc:
+      "일부 <code>.MOV/.MP4</code> 파일이 200MB~2.04GB입니다. Google Drive 스트리밍으로는 원활히 재생되지만, 학교 서버에 직접 올릴 경우 1080p H.264 MP4 변환을 권장합니다.",
+    need5Title: "5. 미지정/오타 파일명 확인",
+    need5Desc:
+      "<code>FHBSE6867.JPG</code>, <code>IMG_9721.PNG</code>, <code>OFYW4999.JPG</code>, <code>RTTK6226.JPG</code> 및 <code>土庫國小西側空地俺/案.JPG</code> 등의 정확한 장소명을 확인해 주세요.",
+    need6Title: "6. 음성 가이드 또는 360° 파노라마 (선택)",
+    need6Desc:
+      "교사·학생이 녹음한 장소별 음성 안내(MP3)나 360° 파노라마 사진이 있다면 몰입형 투어로 확장할 수 있습니다.",
+    footerText: "115 투쿠 초등학교 캠퍼스 투어 ・ 이미지/영상 출처: Google Drive (115土庫校景)"
+  }
+};

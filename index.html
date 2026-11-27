@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115 土庫國小校園導覽圖 | Tuku Elementary School Campus Tour</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">🏫</span>
+        <span data-i18n="brandTitle">115 土庫國小校園導覽</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#map" data-i18n="navMap">互動導覽圖</a>
+        <a href="#gallery" data-i18n="navGallery">校園實景與空拍</a>
+        <a href="#needed" data-i18n="navNeeded">尚需補充檔案</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="zh">繁中</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+        </div>
+        <a
+          class="btn-outline"
+          href="https://drive.google.com/drive/folders/12uSZmz3FV4mLi8mfr0K3evGZoEG9G34H?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="driveFolderBtn"
+        >
+          開啟雲端原檔資料夾 ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img
+      class="hero-bg"
+      src="https://drive.google.com/thumbnail?id=1tfhTyJR6iEyB7QqzF-70Arn9qKRySluB&sz=w1600"
+      alt="俯瞰土庫校景"
+    />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag" data-i18n="heroTag">📍 115 學年度校園實景與空拍整合導覽</div>
+      <h1 data-i18n="heroTitle">土庫國小互動校園導覽</h1>
+      <p data-i18n="heroDesc">
+        整合 Google Drive「115土庫校景」資料夾中的所有實景照片、空拍影像與走廊導覽影片，
+        依校園空間分為六大主題區，支援即時搜尋與線上影音播放。
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong data-i18n="statZonesStrong">6 大分區</strong>
+          <span data-i18n="statZonesLabel">空間導覽動線</span>
+        </div>
+        <div class="stat-pill">
+          <strong data-i18n="statPhotosStrong">92 張照片</strong>
+          <span data-i18n="statPhotosLabel">校景、壁畫與館室</span>
+        </div>
+        <div class="stat-pill">
+          <strong data-i18n="statVideosStrong">34 部影片</strong>
+          <span data-i18n="statVideosLabel">空拍環景與步行導覽</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#map" class="btn-primary" data-i18n="heroBtnMap">🗺️ 進入互動校園地圖</a>
+        <a href="#gallery" class="btn-glass" data-i18n="heroBtnGallery">🎬 瀏覽全部 126 筆影像</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 互動導覽地圖區 -->
+    <section id="map" class="container">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="mapTitle">互動校園導覽地圖</h2>
+          <p data-i18n="mapSubtitle">點擊地圖上的各區熱點，預覽該區域的代表照片與導覽介紹。</p>
+        </div>
+      </div>
+
+      <div class="map-layout">
+        <div class="map-board">
+          <img
+            class="map-bg-img"
+            src="https://drive.google.com/thumbnail?id=1VQIKK-8MhGU6GIpI9BK2enqRaYBuSDxY&sz=w1600"
+            alt="校園平面圖"
+          />
+          <div class="map-schematic" id="mapSchematic"></div>
+        </div>
+
+        <aside class="map-sidebar">
+          <div id="zonePreview"></div>
+          <div class="notice-box" data-i18n-html="mapNotice">
+            <strong>🗺️ 平面圖已切換為雲端原檔：</strong> 目前已使用 Google Drive 資料夾內的 <code>彰化竹塘國小校園平面圖.png</code> 作為互動地圖底圖。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 實景與空拍圖庫區 -->
+    <section id="gallery" class="container">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="galleryTitle">校園實景與空拍圖庫</h2>
+          <p data-i18n="gallerySubtitle">點擊任一照片可放大檢視；點擊影片將直接透過 Google Drive 播放器串流播放。</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="zone-tabs" id="zoneTabs"></div>
+        <div class="filter-controls">
+          <select id="typeSelect" class="type-select" aria-label="篩選媒體類型">
+            <option value="all" data-i18n="typeAll">全部類型 (照片+影片)</option>
+            <option value="image" data-i18n="typeImage">僅看照片 (92)</option>
+            <option value="video" data-i18n="typeVideo">僅看影片 (34)</option>
+          </select>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="搜尋檔名（如：司令台、壁畫、共讀站）"
+          />
+        </div>
+      </div>
+
+      <div class="results-meta" id="resultsMeta"></div>
+      <div class="media-grid" id="mediaGrid"></div>
+    </section>
+
+    <!-- 尚需補充檔案說明區 -->
+    <section id="needed" class="container">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="neededTitle">讓導覽更完整：還需要補充的檔案與資料</h2>
+          <p data-i18n="neededSubtitle">目前已完整收錄雲端資料夾內 126 個圖片與影片檔，若要正式上線建議補充以下項目：</p>
+        </div>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-grid">
+          <div class="check-item">
+            <h4 data-i18n="need1Title">1. 平面圖熱點位置微調（選配）</h4>
+            <p data-i18n-html="need1Desc">目前已套用 Google Drive 內的 <code>彰化竹塘國小校園平面圖.png</code>；若需要依該圖上的建物位置微調六個導覽熱點座標，可隨時告知調整。</p>
+          </div>
+          <div class="check-item">
+            <h4 data-i18n="need2Title">2. 各空間文字介紹與校史資料</h4>
+            <p data-i18n-html="need2Desc">例如學校簡介、願景、特色課程（食農教育、太鼓、雙語牆、SDGs 理念）、各館室開放時間或聯絡資訊，能讓導覽不只是看圖。</p>
+          </div>
+          <div class="check-item">
+            <h4 data-i18n="need3Title">3. 校徽圖檔 (Logo) 與 favicon</h4>
+            <p data-i18n-html="need3Desc">目前僅有實拍的 <code>大門上的logo.jpg</code>，若有去背的透明 PNG/SVG 校徽，可放進頁首導覽列與網頁頁籤圖示。</p>
+          </div>
+          <div class="check-item">
+            <h4 data-i18n="need4Title">4. 影片壓縮與縮圖（若要自架主機）</h4>
+            <p data-i18n-html="need4Desc"><code>空拍</code> 與根目錄中有多部 200MB～2.04GB 的 <code>.MOV/.MP4</code> 檔案。目前透過 Google Drive 串流可正常播放；若未來要獨立部署至學校主機，建議轉檔為 1080p H.264 MP4。</p>
+          </div>
+          <div class="check-item">
+            <h4 data-i18n="need5Title">5. 未命名/重複檔案確認</h4>
+            <p data-i18n-html="need5Desc">如 <code>FHBSE6867.JPG</code>、<code>IMG_9721.PNG</code>、<code>OFYW4999.JPG</code>、<code>RTTK6226.JPG</code>，以及 <code>土庫國小西側空地俺.JPG</code> / <code>案.JPG</code> 等，建議提供正確地點名稱以便標註。</p>
+          </div>
+          <div class="check-item">
+            <h4 data-i18n="need6Title">6. 語音導覽或 360° 全景（選配）</h4>
+            <p data-i18n-html="need6Desc">若有師生錄製的各景點語音導覽（MP3）或 360° 環景照片，可進一步升級為沉浸式導覽體驗。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="footerText">
+    115 土庫國小校園導覽網頁 ・ 影像資料來源：Google Drive「115土庫校景」公開資料夾
+  </footer>
+
+  <!-- 燈箱 Modal -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" id="modalClose" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-footer">
+        <span id="modalMeta"></span>
+        <a id="modalDriveLink" class="btn-outline" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modalDriveBtn">
+          在 Google Drive 開啟原檔 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
